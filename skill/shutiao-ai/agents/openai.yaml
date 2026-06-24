@@ -1,0 +1,8 @@
+interface:
+  display_name: "shutiaoAI"
+  short_description: "Build desktop pet voice assistants"
+  brand_color: "#8B5A3C"
+  default_prompt: "Use $shutiao-ai to turn my pet image into a desktop Hermes voice companion."
+
+policy:
+  allow_implicit_invocation: true

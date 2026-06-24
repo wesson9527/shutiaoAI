@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>薯条 Hermes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-live="polite">
+        <div class="window-bar">
+          <button class="window-btn drag-handle" type="button" aria-label="拖动窗口">薯条桌面</button>
+          <div class="window-actions">
+            <button class="window-btn" id="hideBtn" type="button">隐藏</button>
+            <button class="window-btn danger" id="quitBtn" type="button">退出</button>
+          </div>
+        </div>
+
+        <div class="brand">
+          <p class="eyebrow">Shutiao Voice</p>
+          <h1>薯条</h1>
+          <p class="tagline">一只温柔的布偶猫，轻轻听你说话，再把 Hermes 的答案带回来。</p>
+        </div>
+
+        <div class="pet-card" id="pet">
+          <div class="pet-portrait">
+            <img src="/assets/shutiao-app.png" alt="薯条，蓝眼睛布偶猫 Hermes 助手" />
+          </div>
+        </div>
+
+        <div class="voice-dock">
+          <button class="talk-button" id="talkBtn" type="button">
+            <span class="talk-paw" aria-hidden="true"></span>
+            <span>
+              <strong id="talkTitle">点一下开始说话</strong>
+              <small id="talkHint">说完后再点一下，薯条会去问 Hermes</small>
+            </span>
+          </button>
+          <p class="status" id="status">薯条在你身边，摸摸小爪子就可以说话。</p>
+        </div>
+
+        <div class="soft-tools" aria-label="语音设置">
+          <button class="soft-btn" id="speakToggle" type="button" aria-pressed="true">温柔朗读开</button>
+          <button class="soft-btn" id="referenceBtn" type="button">看看薯条</button>
+          <button class="soft-btn" id="clearBtn" type="button">清空</button>
+        </div>
+
+        <div class="fallback">
+          <textarea id="textInput" rows="2" placeholder="不方便说话时，可以悄悄打字给薯条"></textarea>
+          <button class="send-soft" id="sendBtn" type="button">发送给薯条</button>
+        </div>
+
+        <div class="conversation-wrap">
+          <div class="conversation" id="conversation"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="reference-dialog" id="referenceDialog">
+      <div class="reference-frame">
+        <button class="close-btn" id="closeReferenceBtn" type="button" aria-label="关闭设定图">×</button>
+        <img src="/assets/shutiao-app.png" alt="薯条布偶猫 IP 形象" />
+      </div>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

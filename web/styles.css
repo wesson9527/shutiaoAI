@@ -1,0 +1,506 @@
+:root {
+  color-scheme: light;
+  --paper: #fbf2e5;
+  --paper-soft: #fff9ef;
+  --paper-deep: #ecd3b3;
+  --ink: #4b311f;
+  --muted: #8b7058;
+  --line: rgba(111, 73, 42, 0.16);
+  --fur: #b88a61;
+  --fur-dark: #543724;
+  --cream: #fff7ea;
+  --sky: #9fc9d6;
+  --rose: #efa7a6;
+  --fries: #e4a13f;
+  --danger: #d86967;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.86), transparent 18rem),
+    radial-gradient(circle at 88% 14%, rgba(159, 201, 214, 0.28), transparent 20rem),
+    radial-gradient(circle at 10% 92%, rgba(239, 167, 166, 0.18), transparent 18rem),
+    linear-gradient(90deg, rgba(111, 73, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(111, 73, 42, 0.03) 1px, transparent 1px),
+    var(--paper);
+  background-size: auto, auto, auto, 34px 34px, 34px 34px, auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 28%, rgba(84, 55, 36, 0.06) 0 9px, transparent 10px),
+    radial-gradient(circle at 92% 62%, rgba(84, 55, 36, 0.05) 0 12px, transparent 13px),
+    radial-gradient(circle at 52% 96%, rgba(84, 55, 36, 0.04) 0 10px, transparent 11px);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  width: min(860px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.hero {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-rows: auto auto minmax(310px, 1fr) auto auto auto;
+  gap: 12px;
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  -webkit-app-region: drag;
+}
+
+.window-actions {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.window-btn {
+  min-height: 30px;
+  border: 1px solid rgba(111, 73, 42, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 249, 239, 0.76);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.window-btn.danger {
+  color: #9b4a42;
+}
+
+.drag-handle {
+  cursor: grab;
+}
+
+.brand {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 3px 0 0;
+  font-size: clamp(60px, 13vw, 104px);
+  line-height: 0.94;
+  letter-spacing: 0;
+  color: var(--fur-dark);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.84);
+}
+
+.tagline {
+  width: min(520px, 100%);
+  margin: 12px auto 0;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.pet-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(255, 255, 255, 0.84), transparent 15rem),
+    radial-gradient(circle at 52% 45%, rgba(184, 138, 97, 0.28), transparent 13rem),
+    linear-gradient(180deg, rgba(255, 250, 242, 0.84), rgba(246, 224, 195, 0.56));
+  box-shadow: 0 24px 70px rgba(88, 57, 35, 0.16);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.pet-card::after {
+  content: "";
+  position: absolute;
+  right: -42px;
+  top: -48px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(236, 211, 179, 0.64);
+}
+
+.pet-portrait {
+  width: min(84%, 430px);
+  aspect-ratio: 560 / 620;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 82%;
+  transition: transform 180ms ease;
+  border-radius: 8px;
+}
+
+.pet-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 18px 22px rgba(78, 48, 29, 0.18));
+}
+
+.pet-card.listening .pet-portrait {
+  transform: translateY(-5px) rotate(-1.2deg) scale(1.025);
+}
+
+.pet-card.thinking .pet-portrait {
+  animation: thinking 1.18s ease-in-out infinite;
+}
+
+.pet-card.speaking .pet-portrait {
+  animation: speaking 0.58s ease-in-out infinite;
+}
+
+.voice-dock {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 242, 0.92);
+  padding: 12px;
+  box-shadow: 0 16px 44px rgba(88, 57, 35, 0.12);
+}
+
+.talk-button {
+  width: 100%;
+  min-height: 78px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--fur-dark), #ba7951 54%, var(--fries));
+  color: #fffdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(91, 62, 38, 0.2);
+  transition: transform 130ms ease, filter 130ms ease;
+}
+
+.talk-button strong,
+.talk-button small {
+  display: block;
+  text-align: left;
+}
+
+.talk-button strong {
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.talk-button small {
+  margin-top: 3px;
+  opacity: 0.82;
+}
+
+.talk-button:active,
+.talk-button.recording {
+  transform: translateY(1px) scale(0.995);
+  filter: saturate(1.08);
+}
+
+.talk-button.recording {
+  background: linear-gradient(135deg, #7b4131, var(--danger) 54%, var(--rose));
+}
+
+.talk-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.talk-paw {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fffdf8;
+  background:
+    radial-gradient(circle at 50% 62%, currentColor 0 10px, transparent 11px),
+    radial-gradient(circle at 28% 32%, currentColor 0 5px, transparent 6px),
+    radial-gradient(circle at 50% 24%, currentColor 0 5px, transparent 6px),
+    radial-gradient(circle at 72% 32%, currentColor 0 5px, transparent 6px),
+    rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.status {
+  min-height: 24px;
+  margin: 10px 4px 0;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.soft-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.soft-btn,
+.send-soft,
+.close-btn {
+  border: 1px solid rgba(111, 73, 42, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 249, 239, 0.88);
+  color: var(--fur-dark);
+  cursor: pointer;
+}
+
+.soft-btn {
+  min-height: 42px;
+}
+
+.fallback {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+textarea {
+  width: 100%;
+  resize: none;
+  min-height: 58px;
+  border: 1px solid rgba(111, 73, 42, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 253, 249, 0.84);
+  color: var(--ink);
+  padding: 11px 12px;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: rgba(159, 201, 214, 0.95);
+  box-shadow: 0 0 0 3px rgba(159, 201, 214, 0.22);
+}
+
+.send-soft {
+  min-width: 104px;
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.conversation-wrap {
+  min-height: 86px;
+  max-height: 22vh;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 242, 0.62);
+}
+
+.conversation {
+  height: 100%;
+  max-height: 22vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.bubble {
+  max-width: 90%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  line-height: 1.58;
+  border: 1px solid rgba(111, 73, 42, 0.1);
+  box-shadow: 0 8px 20px rgba(91, 62, 38, 0.05);
+}
+
+.bubble::before {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: #dff2f4;
+}
+
+.bubble.user::before {
+  content: "你";
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+  background: #fff8ed;
+}
+
+.bubble.assistant::before {
+  content: "薯条";
+}
+
+.bubble.error {
+  align-self: flex-start;
+  background: rgba(216, 105, 103, 0.12);
+  border-color: rgba(216, 105, 103, 0.3);
+}
+
+.bubble.error::before {
+  content: "薯条小声说";
+}
+
+button {
+  min-height: 40px;
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover {
+  filter: brightness(1.015);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.reference-dialog {
+  width: min(940px, calc(100vw - 28px));
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+}
+
+.reference-dialog::backdrop {
+  background: rgba(56, 38, 26, 0.46);
+  backdrop-filter: blur(4px);
+}
+
+.reference-frame {
+  position: relative;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 26px 80px rgba(43, 28, 18, 0.34);
+}
+
+.reference-frame img {
+  display: block;
+  width: 100%;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  z-index: 2;
+}
+
+@keyframes speaking {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.018);
+  }
+}
+
+@keyframes thinking {
+  0%,
+  100% {
+    transform: rotate(-0.8deg) scale(1);
+  }
+  50% {
+    transform: rotate(0.8deg) scale(1.018);
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 14px;
+  }
+
+  .hero {
+    min-height: calc(100vh - 28px);
+    grid-template-rows: auto auto minmax(260px, 1fr) auto auto auto;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 62px;
+  }
+
+  .tagline {
+    font-size: 14px;
+  }
+
+  .pet-portrait {
+    width: min(90%, 342px);
+  }
+
+  .pet-portrait img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .talk-button {
+    min-height: 72px;
+  }
+
+  .soft-tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .soft-btn {
+    font-size: 13px;
+  }
+
+  .fallback {
+    grid-template-columns: 1fr;
+  }
+
+  .send-soft {
+    min-height: 42px;
+  }
+
+  .conversation-wrap,
+  .conversation {
+    max-height: 18vh;
+  }
+}
